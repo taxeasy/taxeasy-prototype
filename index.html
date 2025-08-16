@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaxEasy — Simple online tax filing for India</title>
+<meta name="description" content="TaxEasy helps salaried professionals & freelancers file ITR with plain language guidance, smart imports and CA support.">
+<style>
+:root{
+  --brand:#3B82F6; --accent:#F59E0B; --bg:#F9FAFB; --card:#ffffff; --text:#0f1724; --muted:#6B7280; --green:#22C55E;
+}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--text)}
+.header{background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4)); border-bottom:1px solid #e9eef6; position:sticky; top:0; z-index:50}
+.wrap{max-width:1100px;margin:0 auto;padding:18px}
+.nav{display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800}
+.logo .mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{padding:10px 14px;border-radius:10px;border:1px solid #e6eef8;background:var(--card);cursor:pointer}
+.btn.primary{background:var(--brand);color:white;border-color:transparent}
+.hero{display:grid;grid-template-columns:1fr;gap:18px;padding:48px 0}
+@media(min-width:900px){ .hero{grid-template-columns:1fr 480px} }
+.card{background:var(--card);border-radius:12px;padding:18px;border:1px solid #eef4fb;box-shadow:0 8px 20px rgba(15,23,36,0.03)}
+.h1{font-size:32px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 16px}
+.features{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){ .features{grid-template-columns:repeat(3,1fr)} }
+.footer{margin-top:36px;padding:24px 0;border-top:1px solid #e9eef6;color:var(--muted);font-size:14px}
+.small{font-size:13px;color:var(--muted)}
+.list{padding-left:18px}
+.nav-link{color:var(--text);text-decoration:none;font-weight:600}
+.badge{background:var(--brand);color:white;padding:6px 8px;border-radius:999px;font-size:12px}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<header class="header"><div class="wrap nav">
+  <div class="logo"><span class="mark"></span>TaxEasy <span class="small">Prototype</span></div>
+  <nav class="nav-right">
+    <a class="nav-link" href="features.html">Features</a>
+    <a class="nav-link" href="pricing.html">Pricing</a>
+    <a class="nav-link" href="about.html">About</a>
+    <a class="nav-link" href="prototype.html">Open Prototype</a>
+    <a class="btn primary" href="prototype.html">Start Filing</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1 class="h1">File your taxes in minutes — not hours</h1>
+      <p class="lead">TaxEasy guides you through a simple 4-step filing flow, auto-imports Form 16 & 26AS, and offers CA review when you need it.</p>
+      <div style="display:flex;gap:10px">
+        <a class="btn primary" href="prototype.html">Try the Prototype</a>
+        <a class="btn" href="features.html">See Features</a>
+      </div>
+      <div style="margin-top:20px" class="card small">
+        <strong>Trusted for demo:</strong> Friendly privacy-first prototype. No servers, all data local.
+      </div>
+    </div>
+    <aside class="card">
+      <h3 style="margin:0 0 8px">Quick demo</h3>
+      <p class="small">Open the clickable prototype to experience the 4-step wizard, refund tracker, and CA chat.</p>
+      <div style="margin-top:12px">
+        <a class="btn primary" href="prototype.html">Open Prototype</a>
+      </div>
+    </aside>
+  </section>
+
+  <section style="margin-top:18px">
+    <h2 style="margin:0 0 12px">Why TaxEasy?</h2>
+    <div class="features">
+      <div class="card">
+        <h3>Simple wizard</h3>
+        <p class="small">Four focused steps — Profile, Import, Review, File. No unnecessary options.</p>
+      </div>
+      <div class="card">
+        <h3>Smart imports</h3>
+        <p class="small">Upload Form 16, 26AS or link AIS. Auto-extract key fields and prefill your return.</p>
+      </div>
+      <div class="card">
+        <h3>CA on-call</h3>
+        <p class="small">One-tap chat with a Chartered Accountant for tricky cases (mock integrated in prototype).</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:20px">
+    <h2 style="margin:0 0 12px">Get started</h2>
+    <div class="card small">
+      <ol class="list">
+        <li>Open prototype → Signup with mobile OTP (simulated)</li>
+        <li>Upload Form 16 / 26AS → Review suggestions</li>
+        <li>File & e-verify → Check refund tracker</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>© 2025 TaxEasy Prototype</div>
+      <div><a class="nav-link" href="contact.html">Contact</a> · <a class="nav-link" href="pricing.html">Pricing</a></div>
+    </div>
+  </div>
+</main>
+</body></html>

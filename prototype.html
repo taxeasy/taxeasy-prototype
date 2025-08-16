@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaxEasy Prototype — Interactive</title><style>
+/* Inline CSS for prototype (kept concise) */
+:root{--brand:#3B82F6;--accent:#F59E0B;--bg:#F9FAFB;--text:#0f1724;--muted:#6B7280;--card:#fff;--border:#E5E7EB;--green:#22C55E}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--text)}.wrap{max-width:980px;margin:0 auto;padding:18px}.header{display:flex;align-items:center;justify-content:space-between}.logo{display:flex;gap:10px;align-items:center;font-weight:800}.card{background:var(--card);border:1px solid var(--border);padding:14px;border-radius:12px;margin-bottom:12px}.row{display:flex;gap:10px;align-items:center}.btn{padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card);cursor:pointer}.btn.primary{background:var(--brand);color:#fff;border-color:transparent}.hidden{display:none}.progress{height:10px;background:var(--bg);border-radius:999px;overflow:hidden;border:1px solid var(--border)}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .35s}.chat{border:1px solid var(--border);border-radius:12px;display:flex;flex-direction:column;height:420px}.chat-head{padding:10px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:center}.chat-body{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:10px}.msg{max-width:70%;padding:10px;border-radius:12px}.msg.ca{background:var(--bg);align-self:flex-start}.msg.me{background:var(--brand);color:#fff;align-self:flex-end}.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}input,textarea,select{padding:10px;border-radius:10px;border:1px solid var(--border);width:100%}
+</style></head><body>
+<div class="wrap header"><div class="logo"><span style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block"></span>TaxEasy Prototype</div><div><a class="btn" href="../index.html">Close</a></div></div>
+<main class="wrap">
+  <section class="card">
+    <h2>Interactive Prototype</h2>
+    <p class="small">Experience the full flow: signup, upload, review, file, dashboard and CA chat. All simulated locally for demo purposes.</p>
+    <div class="row" style="margin-top:12px"><button class="btn primary" onclick="start()">Open Demo</button><button class="btn" onclick="location.reload()">Reset</button></div>
+  </section>
+  <div id="demoArea" class="hidden">
+    <!-- Steps will be injected by JS -->
+  </div>
+</main>
+<script>
+// Minimal interactive flow injected to keep file size manageable
+
+const demoArea=document.getElementById('demoArea');
+function start(){
+  demoArea.classList.remove('hidden'); demoArea.innerHTML='';
+  demoArea.appendChild(step1());
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function el(tag, attrs={}, children=[]){ const e=document.createElement(tag); for(const k in attrs){ if(k==='inner') e.innerHTML=attrs[k]; else e.setAttribute(k, attrs[k]); } (Array.isArray(children)?children:[children]).forEach(c=>{ if(typeof c==='string') e.appendChild(document.createTextNode(c)); else if(c) e.appendChild(c); }); return e; }
+
+function step1(){
+  const container=el('div',{class:'card'});
+  container.appendChild(el('h3',{inner:'Step 1 — Quick Signup'}));
+  container.appendChild(el('div',{class:'row',inner:'<input id="demo_name" placeholder="Full name"/><input id="demo_mobile" placeholder="10-digit mobile"/>'}));
+  const btnRow=el('div',{class:'row'});
+  const next=el('button',{class:'btn primary'},'Next');
+  next.onclick=()=>{ demoArea.innerHTML=''; demoArea.appendChild(step2()); window.scrollTo({top:0,behavior:'smooth'}); };
+  btnRow.appendChild(next); container.appendChild(btnRow); return container;
+}
+
+function step2(){
+  const c=el('div',{class:'card'}); c.appendChild(el('h3',{inner:'Step 2 — Upload Documents'}));
+  c.appendChild(el('p',{inner:'Drag & drop Form 16 or 26AS (simulated).'}));
+  const inp=el('input',{type:'file'}); inp.onchange=(e)=>{ const list=el('div',{class:'row'}); Array.from(e.target.files).slice(0,5).forEach(f=>list.appendChild(el('div',{class:'chip',inner:f.name}))); c.appendChild(list); };
+  c.appendChild(inp);
+  const btn=el('button',{class:'btn primary'},'Next'); btn.onclick=()=>{ demoArea.innerHTML=''; demoArea.appendChild(step3()); window.scrollTo({top:0,behavior:'smooth'}); }; c.appendChild(el('div',{class:'row'},btn));
+  return c;
+}
+
+function step3(){
+  const c=el('div',{class:'card'}); c.appendChild(el('h3',{inner:'Step 3 — Review & Suggestions'}));
+  c.appendChild(el('p',{inner:'Estimated tax: ₹44,200 · Refund: ₹12,450'}));
+  c.appendChild(el('div',{class:'row'}, el('button',{class:'btn primary'},'Proceed to File')));
+  const next=el('button',{class:'btn primary'},'File & e-Verify'); next.onclick=()=>{ demoArea.innerHTML=''; demoArea.appendChild(step4()); window.scrollTo({top:0,behavior:'smooth'}); };
+  c.appendChild(el('div',{class:'row'},next));
+  return c;
+}
+
+function step4(){
+  const c=el('div',{class:'card'}); c.appendChild(el('h3',{inner:'Step 4 — Filing Complete'})); c.appendChild(el('p',{inner:'Return filed and e-verified (simulated).'}));
+  const dashBtn=el('button',{class:'btn primary'},'Open Dashboard'); dashBtn.onclick=()=>{ demoArea.innerHTML=''; demoArea.appendChild(dashboard()); window.scrollTo({top:0,behavior:'smooth'}); };
+  c.appendChild(el('div',{class:'row'},dashBtn)); return c;
+}
+
+function dashboard(){
+  const c=el('div',{class:'card'});
+  c.appendChild(el('h3',{inner:'Dashboard — Refund Tracker'}));
+  c.appendChild(el('p',{inner:'Refund: ₹12,450 · ETA: 21 Aug 2025'}));
+  c.appendChild(el('div',{class:'progress',inner:'<div class="bar" style="width:78%"></div>'}));
+  // Chat widget
+  const chat=el('div',{class:'card'}); chat.appendChild(el('h4',{inner:'CA Chat'}));
+  const chatBox=el('div',{class:'chat'});
+  chatBox.appendChild(el('div',{class:'chat-head',inner:'<div style=\"width:36px;height:36px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--brand));display:inline-block;margin-right:8px\"></div><div><strong>CA Ananya</strong><div class=\"small\" style=\"color:var(--green)\">Online</div></div>'}));
+  const chatBody=el('div',{class:'chat-body'}); chatBody.appendChild(el('div',{class:'msg ca',inner:'Hi 👋, I am CA Ananya. How can I help today?'}));
+  chatBox.appendChild(chatBody);
+  const inputRow=el('div',{class:'chat-input',inner:'<input id=\"chat_inp\" placeholder=\"Ask a CA…\"/><button class=\"btn primary\" onclick=\"(function(){var v=document.getElementById(\\'chat_inp\\').value; if(v){var m=document.createElement(\\'div\\'); m.className=\\'msg me\\'; m.textContent=v; chatBody.appendChild(m); setTimeout(function(){var r=document.createElement(\\'div\\'); r.className=\\'msg ca\\'; r.textContent=\\'Thanks — a CA will reply shortly (simulated).\\'; chatBody.appendChild(r); chatBody.scrollTop = chatBody.scrollHeight; },600); chatBody.scrollTop = chatBody.scrollHeight; document.getElementById(\\'chat_inp\\').value=\\'' + '\\';}})()\">Send</button>'});
+  chatBox.appendChild(inputRow);
+  chat.appendChild(chatBox);
+  c.appendChild(chat);
+  return c;
+}
+</script></body></html>

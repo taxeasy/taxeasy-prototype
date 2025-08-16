@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Features — TaxEasy</title>
+<style>
+:root{
+  --brand:#3B82F6; --accent:#F59E0B; --bg:#F9FAFB; --card:#ffffff; --text:#0f1724; --muted:#6B7280; --green:#22C55E;
+}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--text)}
+.header{background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4)); border-bottom:1px solid #e9eef6; position:sticky; top:0; z-index:50}
+.wrap{max-width:1100px;margin:0 auto;padding:18px}
+.nav{display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800}
+.logo .mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{padding:10px 14px;border-radius:10px;border:1px solid #e6eef8;background:var(--card);cursor:pointer}
+.btn.primary{background:var(--brand);color:white;border-color:transparent}
+.hero{display:grid;grid-template-columns:1fr;gap:18px;padding:48px 0}
+@media(min-width:900px){ .hero{grid-template-columns:1fr 480px} }
+.card{background:var(--card);border-radius:12px;padding:18px;border:1px solid #eef4fb;box-shadow:0 8px 20px rgba(15,23,36,0.03)}
+.h1{font-size:32px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 16px}
+.features{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){ .features{grid-template-columns:repeat(3,1fr)} }
+.footer{margin-top:36px;padding:24px 0;border-top:1px solid #e9eef6;color:var(--muted);font-size:14px}
+.small{font-size:13px;color:var(--muted)}
+.list{padding-left:18px}
+.nav-link{color:var(--text);text-decoration:none;font-weight:600}
+.badge{background:var(--brand);color:white;padding:6px 8px;border-radius:999px;font-size:12px}
+.center{text-align:center}
+</style></head><body>
+<header class="header"><div class="wrap nav"><div class="logo"><span class="mark"></span>TaxEasy</div><nav class="nav-right"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="pricing.html">Pricing</a><a class="nav-link" href="prototype.html">Prototype</a></nav></div></header>
+<main class="wrap">
+  <h1 class="h1">Features</h1>
+  <p class="lead">Designed to remove friction from filing — features that matter to salaried professionals and freelancers.</p>
+  <div class="features" style="margin-top:12px">
+    <div class="card"><h3>Form Parsers</h3><p class="small">Accurate extraction from Form 16, AIS, 26AS and Broker CAS (prototype simulates parsing).</p></div>
+    <div class="card"><h3>Guided Deductions</h3><p class="small">Plain-language help for 80C, 80D, HRA, home loan interest and more.</p></div>
+    <div class="card"><h3>Refund Tracker</h3><p class="small">Post-filing tracker with ETA and status updates (demo data in prototype).</p></div>
+    <div class="card"><h3>CA Chat</h3><p class="small">WhatsApp-style chat to ask a CA questions. Great for notices or complex tax cases.</p></div>
+    <div class="card"><h3>Privacy-first</h3><p class="small">Prototype processes files locally. Production plan includes end-to-end encryption.</p></div>
+    <div class="card"><h3>Multilingual UI</h3><p class="small">Support for regional languages to expand reach beyond metros.</p></div>
+  </div>
+  <div style="margin-top:18px" class="row"><a class="btn primary" href="prototype.html">Try the Prototype</a><a class="btn" href="pricing.html">See pricing</a></div>
+</main></body></html>
